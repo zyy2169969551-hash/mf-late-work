@@ -1,17 +1,26 @@
-"""One-Line: The Funniest Excuse for Being Late to Work — entry for make.fun.
+"""Funniest excuse for being late to work."""
 
-Writes the entry to output/entry.txt and prints it.
-"""
+ENTRY = (
+    "Sorry I'm late—my neighbor's cat sat on my car keys, "
+    "and legally that made him my manager until he moved."
+)
 
-import os
 
-ENTRY = "Sorry I'm late—my alarm and I had a disagreement this morning, so we both decided to sleep on it."
+def validate(entry: str) -> str:
+    if "\n" in entry:
+        raise SystemExit("one line only")
+    if "cat" not in entry:
+        raise SystemExit("the cat is the whole excuse")
+    return entry
 
 
 def main() -> None:
-    os.makedirs("output", exist_ok=True)
-    with open("output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
+    import os
+    from pathlib import Path
+
+    out = Path(os.getenv("OUTPUT_DIR", "/output"))
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "entry.txt").write_text(validate(ENTRY) + "\n", encoding="utf-8")
     print(ENTRY)
 
 
